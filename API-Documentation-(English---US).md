@@ -19,57 +19,81 @@ You can visit w3school to learn more about HTML5 Audio API : http://www.w3school
 > Init()
 
 Params : no
+
 Return : void
+
 Usage : Ymplayer.Init();
+
 Description : To construct DOM Nodes of <ymplayer> tags.
 
 > TogglePlay(name)
 
 Params : name@string (ID of Ymplayer)
+
 Return : void
+
 Usage : Ymplayer.TogglePlay(name);
+
 Description : To play or pause the audio.
 
 > Stop(name)
 
 Params : name@string (ID of Ymplayer)
+
 Return : void
+
 Usage : Ymplayer.Stop(name);
+
 Description : To stop the audio.
 
 >ToggleLoop(name)
 
 Params : name@string (ID of Ymplayer)
+
 Return : void
+
 Usage : Ymplayer.ToggleLoop(name);
+
 Description : To set player loop state.
 
 > LrcBox(name)
 
 Params : name@string (ID of Ymplayer)
+
 Return : void
+
 Usage : Ymplayer.LrcBox(name);
+
 Description : To show the lyric box of player.
 
 > list(name)
 
 Params : name@string (ID of Ymplayer)
+
 Return : void
+
 Usage : Ymplayer.list(name);
+
 Description : To show the play list of player
 
 > ParseLrc(name, idx)
 
 Params : name@string (ID of Ymplayer); idx@int
+
 Return : void
+
 Usage : Ymplayer.ParseLrc(name, idx);
+
 Description : seeing the name of a thing one thinks of its function.
 
 > ToggleFixer(name)
 
 Params : name@string (ID of Ymplayer)
+
 Return : void
+
 Usage : Ymplayer.ToggleFixer(name);
+
 Description : Display the lyric fixer.
 
 ...
