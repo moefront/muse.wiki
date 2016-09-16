@@ -6,7 +6,7 @@
 
 1. 提取源代码中 *dist* 目录下的文件 *ymplayer.js*，并放到你的项目目录下（不用担心， CSS 样式表已经被镶嵌到这个文件中了）。
 
-2. 在你的页面中引入 *ymplayer.js* 文件，我们建议您在页面的尾部，即 <body> 标签结束之前引入它。
+2. 在你的页面中引入 *ymplayer.js* 文件，我们建议您在页面的尾部，即 ```<body>``` 标签结束之前引入它。
 ```html
 <script type="text/javascript" src="./ymplayer.js"></script>
 ```
