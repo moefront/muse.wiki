@@ -67,7 +67,7 @@ let node = this.make('div', null, 'foo');		// <div>foo</div>
 let node2 = this.make('div', null, this.make('p', null, 'bar'));	// <div> <p>bar</p> </div>
 
 let nodes = [this.make('p', null, 'foo'), this.make('span', null, 'bar')];
-let node3 = this.make('div', null, nodes);	//<div> <p>foo</p> <p>bar</p> </div>
+let node3 = this.make('div', null, nodes);	//<div> <p>foo</p> <span>bar</span> </div>
 ```
 
 -----
