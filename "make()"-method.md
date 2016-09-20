@@ -55,7 +55,7 @@ let node = this.make('div', 'class=ymplayer|id=app');
 </div>
 ```
 
-注意，由于 make() 方法默认返回的是 HTML 元素的示例 (instance of HTMLElement)，如果要让其返回字符串，需要指定 stringify 属性为 true。
+注意，由于 make() 方法默认返回的是 HTML 元素的示例 (instance of HTMLElement)，如果要让其返回字符串，需要在 extra 中指定 stringify 属性为 true。
 
 -----
 
