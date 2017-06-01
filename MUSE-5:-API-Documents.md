@@ -170,7 +170,7 @@ item = {
 | id | String | √ | 播放器实例 ID. |
 | action | Object | √ | 将要 dispatch 的 Action，这些 Actions 的 generators 都在 ```MUSE.action``` 中可以访问到。|
 
-#### getInstance(id)
+### getInstance(id)
 
 通过 ID 获取播放器的 React Component 实例。
 
