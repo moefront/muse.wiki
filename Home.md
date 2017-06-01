@@ -1,5 +1,9 @@
 # MUSE Project Wiki Contents
 
+## MUSE 5
+ - [Getting Start](https://github.com/moefront/muse/wiki/MUSE-5:-Getting-Start)
+ - [API Documents](https://github.com/moefront/muse/wiki/MUSE-5:-API-Documents)
+
 ## YMPlayer 4
  - [Getting Start](https://github.com/kirainmoe/ymplayer/wiki/YMPlayer4:-Getting-start)
  - [Environment Configuration](https://github.com/kirainmoe/ymplayer/wiki/YMPlayer-4:-Environment-configuration)
