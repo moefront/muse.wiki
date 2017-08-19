@@ -8,11 +8,12 @@
  - Life-cycle APIs
  - Getter APIs
  - Action APIs
+ - Extending APIs
  - High-level APIs
 
 ## API 分类
 
-MUSE Player 采用 React 构建，由于从外部直接抽象地操作 React 组件较不便，所以我们封装了一些 API 在 ```MuseDOM``` 对象中，这些 API 都可以通过 ```window.MUSE``` 访问。根据功能的不同，我们将 MUSE Player 的 API 分为四类；
+MUSE Player 采用 React 构建，由于从外部直接抽象地操作 React 组件较不便，所以我们封装了一些 API 在 ```MuseDOM``` 对象中，这些 API 都可以通过 ```window.MUSE``` 访问。根据功能的不同，我们将 MUSE Player 的 API 分为五类；
 
 ### Life-cycle APIs
 
@@ -28,13 +29,18 @@ Action APIs 对应着相应的 Player action。调用这些 API 相当于调用 
 
 请注意并不是每一个定义在 ```actions/PlayerActions.js``` 的 PlayerAction 都有与之对应的 Action API 来调用（例如由于浏览器的限制， toggleFullscreen() 是没有暴露出的接口）。
 
+### Extending APIs
+
+Extending APIs (扩展 API) 用于在接口允许的范围内为播放器添加一些其他的功能，您可以把它理解为 MUSE 的插件机制。MUSE 提供了自定义样式
+ (Customed Layout) 和中间件 (Middleware) 的一系列接口，都可以通过 Extending APIs 来利用。
+
 ### High-level APIs
 
 High-level APIs (高级 API) 是直接操作 React 实例或 Redux store 的接口，具有对整个播放器实例的最高操作权，因此相对来说他们是比较危险的。调用这些 API 可能导致播放器的行为出现不可预测的变化，所以若非确实有借助上述 API 无法满足的需求，才选择使用高级 API.
 
 ## 调用方式
 
-使用 ```window.MUSE``` 全局对象调用。除 ```MUSE.render()``` 外，所有的 API 调用时都需要传入播放器的 ID.
+使用 ```window.MUSE``` 全局对象调用。除 ```MUSE.render()``` 和部分 Extending APIs 外，所有的 API 调用时都需要传入播放器的 ID.
 
 > 如何获取播放器的 ID？如果你使用 MUSE.render() 方法创建了一个播放器，那么将会返回类似下面的这样一个对象：
 ```javascript
@@ -152,6 +158,52 @@ item = {
   translation: undefined
 }
 ```
+
+## Extending APIs
+
+对本页面上**所有的**播放器实例挂载一个操作。说得通俗一些，就是把一个你自定义的函数挂载到 MUSE 的事件钩子上，当这个事件触发的时候，这个自定义函数就会被调用。例如，你需要在渲染 MUSE 之后做一件事情（或许是一个小提示，又或者是自动开始播放，等等），那么你就可以把你想做的事情对应的方法挂载到 ```afterRender``` 事件钩子上。
+
+ - registerMiddleware(hook, func)
+
+### Hooks
+
+| Hooks | Description |
+|-------|-------------|
+| afterRender | 播放器渲染后 |
+| onMusicChange | 歌曲切换后 |
+| onTogglePlay | 更改歌曲播放状态后 |
+| onToggleMenu | 点击右键菜单后 |
+| onToggleFullscreen | 切换全屏模式后 |
+| onToggleDrawer | 切换抽屉状态后 |
+| onPlayerResize | 播放器尺寸改变后 |
+
+默认提供了以上事件挂载点。如果你有其他的需要，欢迎提 issues 告诉我，我们会尽量满足你的需求。
+
+### registerMiddleware(hook, func)
+
+将一个事件挂载到指定的钩子上。请注意，这个事件是对全局生效的，也就是说如果你的一个页面中有多个播放器，那么这个事件会对所有的播放器生效。
+
+#### Params
+
+| Name | Type | isRequired | Description |
+|------|------|------------|-------------|
+| hook | String | √ | 事件钩子的名称. |
+| func | Function | √ | 事件发生所触发的方法. |
+
+其中 func 可能在调用时会传入一些参数（一般是 func 执行对象的实例信息等），具体到每个钩子有所不同。
+
+#### Example
+
+例如，我想要让每个播放器实例在渲染之后 log 一段信息：
+
+```javascript
+const func = (instance) => {
+    console.log('MUSE Player (id: ' + instance.id + ') rendered successfully.');
+};
+MUSE.registerMiddleware('afterRender', func);
+```
+
+就是这样。
 
 ## High-level APIs
 
