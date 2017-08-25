@@ -164,6 +164,7 @@ item = {
 对本页面上**所有的**播放器实例挂载一个操作。说得通俗一些，就是把一个你自定义的函数挂载到 MUSE 的事件钩子上，当这个事件触发的时候，这个自定义函数就会被调用。例如，你需要在渲染 MUSE 之后做一件事情（或许是一个小提示，又或者是自动开始播放，等等），那么你就可以把你想做的事情对应的方法挂载到 ```afterRender``` 事件钩子上。
 
  - registerMiddleware(hook, func)
+ - registerLayout(name, constructor)
 
 ### Hooks
 
@@ -204,6 +205,20 @@ MUSE.registerMiddleware('afterRender', func);
 ```
 
 就是这样。
+
+
+### registerLayout(name, constructor)
+
+在全局范围内声明一个可用的自定义布局样式（通俗地讲，你可以把它理解为主题）。仅用于声明布局，构造函数会被立即执行，但是现有的播放器布局不会改变，除非手动调用```MUSE.changePlayerLayout()``` 方法。
+
+#### Params
+
+| Name | Type | isRequired | Description |
+|------|------|------------|-------------|
+| name | String | √ | 自定义布局的名称. |
+| constructor | Function | √ | 布局被声明时的构造函数. |
+
+PS. 如果你的自定义布局不需要构造函数，你可以传入一个空函数：```() => false```
 
 ## High-level APIs
 
