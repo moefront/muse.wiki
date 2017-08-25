@@ -3,6 +3,7 @@
 ## MUSE 5
  - [Getting Start](https://github.com/moefront/muse/wiki/MUSE-5:-Getting-Start)
  - [API Documents](https://github.com/moefront/muse/wiki/MUSE-5:-API-Documents)
+ - [FAQ](https://github.com/moefront/muse/wiki/MUSE-5:-FAQ)
 
 ## YMPlayer 4
  - [Getting Start](https://github.com/kirainmoe/ymplayer/wiki/YMPlayer4:-Getting-start)
