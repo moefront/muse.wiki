@@ -25,7 +25,7 @@ Getter APIs 是用于读取播放器实例的一些数据的，例如你想获�
 
 ### Action APIs
 
-Action APIs 对应着相应的 Player action。调用这些 API 相当于调用 Redux 当中的 dispatch 对播放器的行为做出改变。例如你想要改变播放器的当前播放状态，动态的修改播放列表，就需要使用对应的 Action API. 这些 API 一般会改变播放器的状态，但绝大多数的 Action APIs 的行为都是可预测的，因此调用它们在大部分情况下是安全的。
+Action APIs 对应着相应的 Player action。调用这些 API 相当于调用 Redux 当中的 dispatch（或者调用 Mobx model 的相关 Action） 对播放器的行为做出改变。例如你想要改变播放器的当前播放状态，动态的修改播放列表，就需要使用对应的 Action API. 这些 API 一般会改变播放器的状态，但绝大多数的 Action APIs 的行为都是可预测的，因此调用它们在大部分情况下是安全的。
 
 请注意并不是每一个定义在 ```actions/PlayerActions.js``` 的 PlayerAction 都有与之对应的 Action API 来调用（例如由于浏览器的限制， toggleFullscreen() 是没有暴露出的接口）。
 
@@ -36,7 +36,7 @@ Extending APIs (扩展 API) 用于在接口允许的范围内为播放器添加�
 
 ### High-level APIs
 
-High-level APIs (高级 API) 是直接操作 React 实例或 Redux store 的接口，具有对整个播放器实例的最高操作权，因此相对来说他们是比较危险的。调用这些 API 可能导致播放器的行为出现不可预测的变化，所以若非确实有借助上述 API 无法满足的需求，才选择使用高级 API.
+High-level APIs (高级 API) 是直接操作 React 实例或 Redux/Mobx store 的接口，具有对整个播放器实例的最高操作权，因此相对来说他们是比较危险的。调用这些 API 可能导致播放器的行为出现不可预测的变化，所以若非确实有借助上述 API 无法满足的需求，才选择使用高级 API.
 
 ## 调用方式
 
@@ -72,7 +72,7 @@ MUSE.togglePlay(player.id);
 |  _instances  |   储存 MUSE Player 在当前页面的所有实例。   |
 |   _layouts   |   记录当前注册到 MUSE Player 的布局名称。   |
 | _middlewares | 记录当前注册到 MUSE Player 的中间件处理器。 |
-|   actions    | 对应 PlayerActions，描述播放器的所有行为。  |
+|   actions    | 对应 PlayerActions，描述播放器的所有行为（MUSE <= 5.2.7）。  |
 
 ## Life-cycle APIs
 
@@ -222,13 +222,15 @@ PS. 如果你的自定义布局不需要构造函数，你可以传入一个空�
 
 ## High-level APIs
 
- - dispatchAction()
+ - dispatchAction()  // MUSE <= 5.2.7
  - getInstance()
- - getReducerState()
+ - getReducerState()  // MUSE <= 5.2.7
+ - getState()     // MUSE >= 5.3.0
+ - changeState()    // MUSE >= 5.3.0
 
 ###  dispatchAction(id, action)
 
-对指定的播放器实例 dispatch 一个指定的 action.
+对指定的播放器实例 dispatch 一个指定的 action. 可用于 Redux 版本的 MUSE（5.2.7 以前的版本）。
 
 #### Params
 
@@ -253,7 +255,7 @@ ReactComponent
 
 ### getReducerState(id, key)
 
-通过指定 key 获取当前 Redux store 的状态。
+通过指定 key 获取当前 Redux store 的状态。可用于 Redux 版本的 MUSE（5.2.7 以前的版本）。
 
 #### Params
 
@@ -261,6 +263,26 @@ ReactComponent
 |------|------|------------|-------------|
 | id | String | √ | 播放器实例 ID. |
 | key | String | √ | 要获取的状态的 key. |
+
+#### Return
+
+Mixed.
+
+### getState(id, key)
+
+与上文的 getReducerState() 类似，由于 Mobx 没有 Reducer 的概念，所以去掉了 Reducer.
+
+### changeState(id, key, value)
+
+对指定的播放器实例修改状态。
+
+#### Params
+
+| Name | Type | isRequired | Description |
+|------|------|------------|-------------|
+| id | String | √ | 播放器实例 ID. |
+| key | String | √ | 要修改的状态的 key. |
+| value | Mixed | √ | 要修改的状态的目标值. |
 
 #### Return
 
