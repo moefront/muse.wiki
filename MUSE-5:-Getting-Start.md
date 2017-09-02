@@ -35,7 +35,7 @@ MUSE.render(playList, node);  // 用 MUSE.render() 来渲染
 （提示：```MUSE.render()``` 方法应该出现在```muse-player.js```引用之后。）
 
 ## 在你的 React.js 项目或其它 webpack 打包的项目中使用 MUSE
-如你所见，MUSE 采用 React + Redux 构建，因此你可以很容易地在你自己的 React.js 项目中（或是其它使用 webpack 及 CommonJS 加载规范的项目中）使用 MUSE。
+如你所见，MUSE 采用 React + Redux(5.2.7 及以前的版本) / React + Mobx(5.3.0 - ?) 构建，因此你可以很容易地在你自己的 React.js 项目中（或是其它使用 webpack 及 CommonJS 加载规范的项目中）使用 MUSE。
 
 请确保你已经安装了 **muse-player** 模块。你可以通过 **yarn** 或者 **npm** 来安装：
 ```shell
