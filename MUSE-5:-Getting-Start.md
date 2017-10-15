@@ -40,6 +40,18 @@ MUSE.render(playList, node);  // 用 MUSE.render() 来渲染
 ```
 （提示：```MUSE.render()``` 方法应该出现在```muse-player.js```引用之后。）
 
+### PS：生成歌曲信息 JSON 的技巧
+
+如果你觉得自己把每首歌的信息都整理成 JSON 太麻烦的话，可以考虑使用 ```muse-json-generator```: https://github.com/moefront/muse-json-generator . 以下是使用的姿势：
+
+```shell
+$ npm install -g muse-json-generator
+$ muse 12345678
+```
+其中的 ```12345678``` 为你想要添加歌曲在网易云音乐的歌曲 ID. 此方式只适用于网易云音乐已收录的、非版权保护的歌。**为了防止链接失效，我们建议你自己下载歌曲文件，生成外链，替换该工具生成的 JSON 的 src 字段。**
+
+--------
+
 ## 在你的 React.js 项目或其它 webpack 打包的项目中使用 MUSE
 如你所见，MUSE 采用 React + Redux(5.2.7 及以前的版本) / React + Mobx(5.3.0 - ?) 构建，因此你可以很容易地在你自己的 React.js 项目中（或是其它使用 webpack 及 CommonJS 加载规范的项目中）使用 MUSE。
 
