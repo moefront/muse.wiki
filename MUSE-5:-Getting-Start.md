@@ -13,6 +13,12 @@ MUSE 5 采用 Webpack 构建。针对不同的应用场景，你可能需要采�
 ```html
 <script type="text/javascript" src="muse-player.js"></script>
 ```
+
+我们建议使用另一种方式：从 unpkg.com 直接引入 MUSE 的 JS 文件。由于 MUSE 的频繁更新，这样做可以使当前页面的 MUSE Player 版本与上游保持同步：
+```html
+<script src="https://unpkg.com/muse-player/dist/assets/muse-player.js" type="text/javascript"></script>
+```
+
 接下来我们要初始化 MUSE Player。MUSE 5 不再支持使用自定义的 HTML 标签来初始化播放器，取而代之的应该使用 ```render()``` 方法：
 ```javascript
 // 这是你的播放列表，请自行填写信息到相应的字段
